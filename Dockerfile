@@ -10,7 +10,9 @@ RUN mvn -q -B clean package
 FROM eclipse-temurin:17-jre
 WORKDIR /app
 COPY --from=build /app/target/skillbridge.jar app.jar
-ENV SKILLBRIDGE_DATA=/app/data
-EXPOSE 8080
-# PORT is provided by the host (Render sets it); defaults to 8080 locally
+# Vercel routes traffic to port 80 by default; Render overrides PORT with its own value
+ENV PORT=80
+# /tmp is writable on every host; data there is temporary (demo data is re-created on start-up)
+ENV SKILLBRIDGE_DATA=/tmp/skillbridge-data
+EXPOSE 80
 CMD ["java", "-XX:MaxRAMPercentage=75", "-jar", "app.jar"]

@@ -52,9 +52,19 @@ To **reset** to fresh demo data: stop the server, delete the `*.json` files in `
 
 Team, guide and institution details shown on the About page and in the footer are kept in one file: **`src/main/resources/web/js/site-config.js`**.
 
-## 3. Deploy online (Render, free)
+## 3. Deploy online (free)
 
-The repository contains a `Dockerfile` and a `render.yaml` blueprint, so Render can build and host it with no extra setup.
+### Option A: Vercel (Container runtime, Hobby plan)
+
+1. Sign in at https://vercel.com with GitHub (the free Hobby plan is enough).
+2. **Add New → Project** → import `skillbridge`.
+3. Check that **Framework Preset** is **Container** (it is detected from the root `Dockerfile`), then click **Deploy**. No environment variables are needed: the image listens on port 80, which is Vercel's default.
+
+Notes: the Container runtime is in Beta. Vercel scales the app down after about 5 minutes without traffic; the next visit starts it again in a few seconds, with fresh demo data and everyone logged out. Under heavy traffic Vercel can start extra copies, and each copy keeps its own data, so this setup is meant for demos, not real users.
+
+### Option B: Render
+
+The repository also contains a `render.yaml` blueprint, so Render can build and host it with no extra setup.
 
 1. Push this folder to a GitHub repository.
 2. Open https://render.com/deploy?repo=https://github.com/SuyashAnupam/skillbridge (or Render dashboard → **New → Blueprint** → choose the repo) and click **Apply**.
@@ -62,10 +72,10 @@ The repository contains a `Dockerfile` and a `render.yaml` blueprint, so Render 
 
 Things to know about Render's free plan:
 - The app **sleeps after 15 minutes without visitors**; the next visit takes about a minute to wake it. Open the site a few minutes before a demo.
-- Free services have **no persistent disk**, so `data/` is wiped whenever the app sleeps, restarts or redeploys. SkillBridge then re-creates the demo accounts automatically, so demos always start clean, but new registrations are not kept. For permanent data, use a paid instance with a persistent disk mounted at `/app/data`.
+- Free services have **no persistent disk**, so stored data is wiped whenever the app sleeps, restarts or redeploys. SkillBridge then re-creates the demo accounts automatically, so demos always start clean, but new registrations are not kept. For permanent data, use a paid instance with a persistent disk and set `SKILLBRIDGE_DATA` to the disk's mount path.
 - HTTPS is automatic; the login cookie is marked `Secure` behind HTTPS.
 
-Locally with Docker: `docker build -t skillbridge . && docker run -p 8080:8080 skillbridge`
+Locally with Docker: `docker build -t skillbridge . && docker run -p 8080:80 skillbridge`
 
 ## 4. Demo login credentials
 

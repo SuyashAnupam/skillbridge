@@ -7,4 +7,4 @@ services:
     healthCheckPath: /api/stats
     envVars:
       - key: SKILLBRIDGE_DATA
-        value: /app/data
+        value: /tmp/skillbridge-data
