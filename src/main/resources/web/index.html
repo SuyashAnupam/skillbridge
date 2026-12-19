@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SkillBridge · Share What You Know. Learn What You Don't.</title>
+  <meta name="description" content="SkillBridge is a campus peer-to-peer skill exchange platform with reciprocal skill matching.">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<header id="nav"></header>
+
+<main id="top">
+  <!-- ============================== HERO -->
+  <section class="hero">
+    <div class="hero-bg"><div class="grid-pattern"></div><div class="blob b1"></div><div class="blob b2"></div></div>
+    <div class="container hero-grid">
+      <div>
+        <div class="pill-tag reveal"><span class="new">NEW</span> Reciprocal skill matching for your campus</div>
+        <h1 class="reveal d1">Your Skills Have Value. <span class="hl">Someone Is Waiting To Learn Them.</span></h1>
+        <p class="hero-lead reveal d2">SkillBridge connects students who can teach each other. List what you know and what you want to learn. Our Java matching engine finds classmates whose skills complement yours, so every exchange is a two-way win.</p>
+        <div class="hero-ctas reveal d3">
+          <a href="/discover" class="btn btn-primary btn-lg">Explore Skills <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+          <a href="#how-it-works" class="btn btn-ghost btn-lg">How It Works</a>
+        </div>
+        <div class="hero-trust reveal d3" id="hero-trust"></div>
+      </div>
+
+      <div class="hero-visual reveal d2" id="hero-visual" aria-label="Example of a reciprocal match between two students">
+        <svg class="bridge-svg" viewBox="0 0 520 440" preserveAspectRatio="none">
+          <defs><linearGradient id="bridgeGrad" x1="0" x2="1"><stop offset="0" stop-color="#A99AEF"/><stop offset="1" stop-color="#77D6B1"/></linearGradient></defs>
+          <path d="M150 150 C 250 120, 270 320, 370 290" stroke="url(#bridgeGrad)"/>
+          <path d="M140 175 C 230 210, 290 250, 380 265" stroke="url(#bridgeGrad)" opacity=".5"/>
+        </svg>
+        <div class="pair-card a" id="pair-a"><div class="skeleton" style="height:150px"></div></div>
+        <div class="match-badge" id="pair-badge"><span class="live-tag" id="pair-tag">Live from SkillBridge</span><div class="big" id="pair-score">--</div><div class="lbl">Reciprocal match</div></div>
+        <div class="pair-card b" id="pair-b"><div class="skeleton" style="height:150px"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== STATS -->
+  <div class="container">
+    <div class="stats-strip reveal" id="stats-strip">
+      <div><div class="num" id="st-students">–</div><div class="lbl">Students on SkillBridge</div></div>
+      <div><div class="num" id="st-skills">–</div><div class="lbl">Distinct skills offered</div></div>
+      <div><div class="num" id="st-pairs">–</div><div class="lbl">Reciprocal pairs found</div></div>
+      <div><div class="num" id="st-exchanges">–</div><div class="lbl">Exchanges started</div></div>
+    </div>
+  </div>
+
+  <!-- ============================== FEATURED SKILLS -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="eyebrow">Featured skills</div>
+        <h2>Skills students are sharing right now</h2>
+        <p>Every skill below is listed by a real student profile on this installation.</p>
+      </div>
+      <div class="grid grid-4" id="featured-skills">
+        <div class="skeleton" style="height:84px"></div><div class="skeleton" style="height:84px"></div><div class="skeleton" style="height:84px"></div><div class="skeleton" style="height:84px"></div>
+      </div>
+      <div class="center" style="margin-top:28px"><a href="/discover" class="btn btn-ghost">Browse all skills</a></div>
+    </div>
+  </section>
+
+  <!-- ============================== HOW IT WORKS -->
+  <section class="section" id="how-it-works" style="background:#fff;border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="eyebrow">How SkillBridge works</div>
+        <h2>From profile to finished exchange in seven steps</h2>
+        <p>No payments, no complicated setup. Just students helping students.</p>
+      </div>
+      <div class="steps" id="steps"></div>
+    </div>
+  </section>
+
+  <!-- ============================== RECIPROCAL MATCHING -->
+  <section class="section navy">
+    <div class="container">
+      <div class="grid grid-2" style="gap:48px;align-items:center">
+        <div class="reveal">
+          <div class="eyebrow">Reciprocal matching</div>
+          <h2>Matching that works in both directions</h2>
+          <p class="muted">Most platforms only ask "who can teach me?". SkillBridge also asks "who can I teach?". When both answers point to the same person, you have a reciprocal match: an exchange where nobody owes anybody.</p>
+          <div class="formula" style="margin-top:22px">
+            Coverage(A) = A's goals that B teaches ÷ A's total goals<br>
+            Coverage(B) = B's goals that A teaches ÷ B's total goals<br>
+            <b>Match score = (Coverage(A) + Coverage(B)) ÷ 2 × 100</b>
+          </div>
+          <p class="muted small" style="margin-top:14px">A rule-based algorithm written in Java. Both coverages above zero = reciprocal; only one = partial; neither = not recommended.</p>
+        </div>
+        <div class="reveal d1">
+          <div class="exchange-diagram">
+            <div class="ex-person">
+              <div class="person" style="margin-bottom:12px"><div class="avatar" style="background:linear-gradient(135deg,#7B68D9,#A99AEF)">A</div><div><div class="person-name">Student A</div><div class="person-meta" style="color:rgba(255,255,255,.6)">Computer Science</div></div></div>
+              <div class="skill-label" style="color:rgba(255,255,255,.5)">Can teach</div>
+              <div class="chips" style="margin-bottom:10px"><span class="chip teach">Java</span><span class="chip teach">Python</span></div>
+              <div class="skill-label" style="color:rgba(255,255,255,.5)">Wants to learn</div>
+              <div class="chips"><span class="chip learn">UI/UX Design</span></div>
+            </div>
+            <div class="ex-arrows">
+              <svg class="icon lg" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              <span>exchange</span>
+              <svg class="icon lg" viewBox="0 0 24 24"><path d="M19 12H5M11 19l-7-7 7-7"/></svg>
+            </div>
+            <div class="ex-person">
+              <div class="person" style="margin-bottom:12px"><div class="avatar" style="background:linear-gradient(135deg,#2F9E74,#77D6B1)">B</div><div><div class="person-name">Student B</div><div class="person-meta" style="color:rgba(255,255,255,.6)">Information Science</div></div></div>
+              <div class="skill-label" style="color:rgba(255,255,255,.5)">Can teach</div>
+              <div class="chips" style="margin-bottom:10px"><span class="chip teach">UI/UX Design</span></div>
+              <div class="skill-label" style="color:rgba(255,255,255,.5)">Wants to learn</div>
+              <div class="chips"><span class="chip learn">Java</span></div>
+            </div>
+          </div>
+          <p class="muted small center" style="margin-top:16px">Illustrative example: A covers 1 of 1 of B's goals, B covers 1 of 1 of A's, so the score is 100%.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== BENEFITS -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="eyebrow">Why peer-to-peer learning</div>
+        <h2>Learn faster from people who just learned it</h2>
+        <p>Classmates explain things in your language, on your schedule, at no cost.</p>
+      </div>
+      <div class="grid grid-3" id="benefits"></div>
+    </div>
+  </section>
+
+  <!-- ============================== FEATURED STUDENTS -->
+  <section class="section tight" style="padding-top:0">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="eyebrow">Featured students</div>
+        <h2>Meet a few of the people sharing skills</h2>
+      </div>
+      <div class="grid grid-3" id="featured-students">
+        <div class="skeleton sk-card" style="height:300px"></div><div class="skeleton sk-card" style="height:300px"></div><div class="skeleton sk-card" style="height:300px"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== ABOUT -->
+  <section class="section" id="about-section">
+    <div class="container">
+      <div class="grid grid-2" style="gap:48px;align-items:center">
+        <div class="reveal">
+          <div class="eyebrow">About SkillBridge</div>
+          <h2>Built for campuses. Built in Core Java.</h2>
+          <p class="muted">Every campus is full of hidden expertise: the photographer in your hostel, the senior who explains recursion better than any textbook, the classmate who has given a hundred presentations. SkillBridge makes that knowledge visible and easy to exchange.</p>
+          <p class="muted">Under the polished interface sits a modular Java backend: object-oriented models, a rule-based matching engine, validated request workflows, file-based persistence and a background notification thread.</p>
+          <div class="row wrap" style="margin-top:20px"><a href="/about" class="btn btn-primary">Read the full story</a><a href="/about#oop" class="btn btn-ghost">See the OOP design</a></div>
+        </div>
+        <div class="grid grid-2 reveal d1" style="gap:14px" id="about-facts"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight" style="padding-top:0">
+    <div class="container">
+      <div class="cta-band reveal">
+        <div><h2>Ready to trade what you know?</h2><p>Create a free profile in under a minute and see who matches with you.</p></div>
+        <div class="row wrap" style="position:relative;z-index:1"><a href="/register" class="btn btn-accent btn-lg">Create my profile</a><a href="/login" class="btn btn-lg" style="background:rgba(255,255,255,.1);color:#fff">Try the demo</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="footer"></footer>
+<div class="toasts" id="toasts"></div>
+
+<script src="/js/site-config.js"></script>
+<script src="/js/icons.js"></script>
+<script src="/js/app.js"></script>
+<script src="/js/components.js"></script>
+<script src="/js/pages/landing.js"></script>
+</body>
+</html>

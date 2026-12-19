@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <title>Smart Matches · SkillBridge</title>
+</head>
+<body>
+<header id="nav"></header>
+<main class="app-main">
+  <div class="container">
+    <div class="page-head reveal">
+      <div class="eyebrow"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 3v4M21 5h-4M5 17v4M7 19H3"/></svg> Smart matching engine</div>
+      <h1>Your skill matches</h1>
+      <p>Ranked by a compatibility score calculated in Java from your teaching and learning lists.</p>
+    </div>
+    <div class="row between wrap" style="margin-bottom:18px">
+      <div class="tabs" id="match-tabs">
+        <button class="tab active" data-cat="">All <span class="count" id="c-all">0</span></button>
+        <button class="tab" data-cat="RECIPROCAL">Reciprocal <span class="count" id="c-rec">0</span></button>
+        <button class="tab" data-cat="PARTIAL">Partial <span class="count" id="c-par">0</span></button>
+      </div>
+      <button class="btn btn-ghost btn-sm" id="how-btn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg> How scores work</button>
+    </div>
+    <div id="matches" class="stack"><div class="skeleton sk-card" style="height:170px"></div><div class="skeleton sk-card" style="height:170px"></div><div class="skeleton sk-card" style="height:170px"></div></div>
+  </div>
+</main>
+<footer id="footer"></footer>
+<div class="toasts" id="toasts"></div>
+<script src="/js/site-config.js"></script>
+<script src="/js/icons.js"></script>
+<script src="/js/app.js"></script>
+<script src="/js/components.js"></script>
+<script src="/js/pages/matches.js"></script>
+</body>
+</html>

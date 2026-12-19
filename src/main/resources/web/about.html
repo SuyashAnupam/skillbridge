@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <title>About · SkillBridge</title>
+</head>
+<body>
+<header id="nav"></header>
+<main class="">
+  <section class="hero" style="padding:56px 0 40px">
+    <div class="hero-bg"><div class="grid-pattern"></div><div class="blob b1"></div></div>
+    <div class="container" style="max-width:860px;text-align:center">
+      <div class="eyebrow reveal">About the project</div>
+      <h1 class="reveal d1" id="about-title">SkillBridge</h1>
+      <p class="hero-lead reveal d2" style="margin:14px auto 0" id="about-sub"></p>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="doc-layout">
+      <nav class="toc" aria-label="On this page">
+        <a href="#problem">Problem statement</a><a href="#motivation">Motivation</a><a href="#objectives">Objectives</a><a href="#scope">Scope</a>
+        <a href="#solution">Proposed solution</a><a href="#features">Key features</a><a href="#stack">Technology stack</a><a href="#oop">OOP in SkillBridge</a>
+        <a href="#limitations">Limitations</a><a href="#future">Future enhancements</a><a href="#team">Team &amp; contact</a>
+      </nav>
+      <article class="prose">
+        <section id="problem" class="reveal">
+          <h2>Problem statement</h2>
+          <p>Students on the same campus have a wide range of skills, from programming and design to music and public speaking, but there is no simple, structured way to discover who knows what. Students who want to learn a skill usually depend on paid courses or on chance conversations, while students who could teach have no channel to offer help. As a result, valuable peer knowledge stays hidden and unused.</p>
+        </section>
+        <section id="motivation" class="reveal">
+          <h2>Project motivation</h2>
+          <p>Peer learning is effective because classmates explain things in familiar language and remember what was hard for them. Most students are good at something and want to get better at something else. If those two lists are matched intelligently, two students can teach each other at no cost. SkillBridge was built to make that reciprocal exchange easy, and to demonstrate how Core Java and object-oriented design can power a real, usable web application.</p>
+        </section>
+        <section id="objectives" class="reveal">
+          <h2>Objectives</h2>
+          <ul>
+            <li>Let students register securely and maintain a profile of skills they can teach and want to learn.</li>
+            <li>Implement a transparent, rule-based reciprocal matching algorithm in Java.</li>
+            <li>Provide a complete learning-request workflow with validated status transitions.</li>
+            <li>Track learning exchanges, session progress, completion and ratings.</li>
+            <li>Store all data persistently in files so it survives restarts.</li>
+            <li>Demonstrate encapsulation, inheritance, abstraction, polymorphism, constructors, interfaces, collections, generics, enums, exception handling and multithreading in meaningful places.</li>
+          </ul>
+        </section>
+        <section id="scope" class="reveal">
+          <h2>Project scope</h2>
+          <p>SkillBridge is a single-campus web application run on one machine. It covers accounts, profiles, skills, discovery, matching, requests, exchanges, feedback and in-app notifications. It deliberately excludes video calling, chat, payments, real email/SMS delivery and multi-server deployment, which are listed under future enhancements.</p>
+        </section>
+        <section id="solution" class="reveal">
+          <h2>Proposed solution</h2>
+          <p>A Java 17 application using the JDK's built-in <code>HttpServer</code> serves both a REST-style JSON API and the HTML/CSS/JavaScript frontend on <code>localhost:8080</code>. The frontend never stores business data itself; every page calls the Java backend with <code>fetch()</code>. The backend is organised into layers: models, repositories, services, the matching engine, a notification worker and controllers.</p>
+          <p>The core idea is <b>reciprocal skill matching</b>. For two students A and B, the engine measures what share of A's learning goals B can teach and what share of B's goals A can teach. The average of the two shares is the match score. If both shares are above zero the match is reciprocal; if only one is, it is partial; otherwise the pair is not recommended.</p>
+        </section>
+        <section id="features" class="reveal">
+          <h2>Key features</h2>
+          <div class="grid grid-2" id="feature-grid"></div>
+        </section>
+        <section id="stack" class="reveal">
+          <h2>Technology stack</h2>
+          <div class="table-wrap"><table class="table">
+            <tr><th>Layer</th><th>Technology</th><th>Used for</th></tr>
+            <tr><td>Backend</td><td>Java 17+, Core Java, OOP</td><td>All business logic and validation</td></tr>
+            <tr><td>Web server</td><td><code>com.sun.net.httpserver.HttpServer</code></td><td>REST-style API and static file hosting</td></tr>
+            <tr><td>JSON</td><td>Jackson Databind</td><td>Request/response bodies and data files</td></tr>
+            <tr><td>Storage</td><td>JSON files in <code>data/</code></td><td>Persistent students, requests, exchanges, feedback, notifications</td></tr>
+            <tr><td>Security</td><td>PBKDF2WithHmacSHA256, SecureRandom</td><td>Password hashing, session tokens</td></tr>
+            <tr><td>Frontend</td><td>HTML5, CSS3, vanilla JavaScript, Fetch API</td><td>Responsive user interface</td></tr>
+            <tr><td>Build &amp; test</td><td>Maven, JUnit 4</td><td>Dependencies, packaging, automated tests</td></tr>
+          </table></div>
+        </section>
+        <section id="oop">
+          <h2>Object-Oriented Programming in SkillBridge</h2>
+          <p>Every concept below points to real classes and methods in <code>src/main/java/com/skillbridge</code>. Open the file during a viva to show the concept in context.</p>
+          <div class="table-wrap"><table class="table" id="oop-table"></table></div>
+        </section>
+        <section id="limitations" class="reveal">
+          <h2>Limitations</h2>
+          <ul>
+            <li>Login sessions are kept in memory, so restarting the server logs users out (their data is kept).</li>
+            <li>Skill matching uses exact names after normalising case and spaces; "UI/UX Design" and "UX Design" are treated as different skills.</li>
+            <li>JSON file storage suits a single server and a campus-sized dataset, not thousands of concurrent users.</li>
+            <li>No real-time chat or video; students coordinate sessions using the email revealed after a request is accepted.</li>
+            <li>Notifications are in-app only. No email or SMS is sent.</li>
+            <li>No administrator role or content moderation in this version.</li>
+          </ul>
+        </section>
+        <section id="future" class="reveal">
+          <h2>Future enhancements</h2>
+          <ul>
+            <li>Skill synonyms and categories-aware matching (e.g. "JS" = "JavaScript").</li>
+            <li>A relational database (MySQL/PostgreSQL via JDBC) and persistent sessions.</li>
+            <li>Session scheduling with calendar integration and reminders.</li>
+            <li>Administrator dashboard for moderation and campus-level analytics.</li>
+            <li>Email notifications and optional in-app messaging.</li>
+            <li>Weighting matches by proficiency level and availability.</li>
+          </ul>
+        </section>
+        <section id="team" class="reveal">
+          <h2>Team &amp; contact</h2>
+          <p class="muted" id="team-meta"></p>
+          <div class="grid grid-3" id="team-grid"></div>
+          <div class="card" style="margin-top:20px" id="guide-card"></div>
+          <div class="card" style="margin-top:16px" id="contact-card"></div>
+          <p class="small muted" style="margin-top:12px">Edit these details in <code>src/main/resources/web/js/site-config.js</code>.</p>
+        </section>
+      </article>
+    </div>
+  </div>
+
+</main>
+<footer id="footer"></footer>
+<div class="toasts" id="toasts"></div>
+<script src="/js/site-config.js"></script>
+<script src="/js/icons.js"></script>
+<script src="/js/app.js"></script>
+<script src="/js/components.js"></script>
+<script src="/js/pages/about.js"></script>
+</body>
+</html>

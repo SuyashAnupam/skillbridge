@@ -1,0 +1,7 @@
+target/
+data/*.json
+data/*.tmp
+*.class
+.idea/
+.vscode/
+*.iml

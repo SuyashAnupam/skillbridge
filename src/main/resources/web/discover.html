@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <title>Discover Skills · SkillBridge</title>
+</head>
+<body>
+<header id="nav"></header>
+<main class="app-main">
+  <div class="container">
+    <div class="page-head reveal">
+      <div class="eyebrow"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36z"/></svg> Skill discovery</div>
+      <h1>Explore skills on campus</h1>
+      <p>Search by skill, filter by category or level, and find students who can teach you.</p>
+    </div>
+    <div class="filter-bar">
+      <div class="input-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="input" id="search" type="search" placeholder="Search skills, students or departments (e.g. Java, Photography)" aria-label="Search"></div>
+      <select class="select" id="level" style="width:auto;min-width:190px" aria-label="Minimum proficiency"><option value="">Any proficiency</option></select>
+      <button class="btn btn-ghost" id="clear-filters"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg> Clear</button>
+    </div>
+    <div class="chip-scroll" id="categories" role="toolbar" aria-label="Skill categories"></div>
+    <div class="row between" style="margin-bottom:14px"><span class="muted small" id="result-count">Loading students...</span><span class="muted small" id="login-hint"></span></div>
+    <div class="grid grid-3" id="results"><div class="skeleton sk-card" style="height:280px"></div><div class="skeleton sk-card" style="height:280px"></div><div class="skeleton sk-card" style="height:280px"></div><div class="skeleton sk-card" style="height:280px"></div><div class="skeleton sk-card" style="height:280px"></div><div class="skeleton sk-card" style="height:280px"></div></div>
+    <section style="margin-top:48px" class="reveal">
+      <h3>Popular skills</h3>
+      <p class="muted small">Click a skill to search for it. Counts show how many students teach and want each skill.</p>
+      <div class="chips" id="popular"></div>
+    </section>
+  </div>
+</main>
+<footer id="footer"></footer>
+<div class="toasts" id="toasts"></div>
+<script src="/js/site-config.js"></script>
+<script src="/js/icons.js"></script>
+<script src="/js/app.js"></script>
+<script src="/js/components.js"></script>
+<script src="/js/pages/discover.js"></script>
+</body>
+</html>

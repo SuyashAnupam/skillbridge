@@ -1,0 +1,10 @@
+# Render Blueprint: New > Blueprint > pick this repository (or use the Deploy to Render button in README)
+services:
+  - type: web
+    name: skillbridge
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/stats
+    envVars:
+      - key: SKILLBRIDGE_DATA
+        value: /app/data

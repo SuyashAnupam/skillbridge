@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <title>Log in · SkillBridge</title>
+</head>
+<body>
+<div class="auth">
+  <aside class="auth-side">
+    <a href="/" class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round"><path d="M3 17h18" stroke="#fff" stroke-width="2"/><path d="M5 17v-4M19 17v-4" stroke="#fff" stroke-width="2"/><path d="M3 12.5c3.5 0 5-5 9-5s5.5 5 9 5" stroke="#77D6B1" stroke-width="2.2"/><path d="M12 17V9.5" stroke="#A99AEF" stroke-width="2"/></svg></span>SkillBridge</a>
+    <div>
+      <h2>Share what you know.<br>Learn what you don't.</h2>
+      <p>Join a campus community where every student is both a teacher and a learner.</p>
+      <div class="auth-points">
+        <div><span class="icon-wrap"><svg class="icon" viewBox="0 0 24 24"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg></span>Reciprocal matches ranked by a transparent score</div>
+        <div><span class="icon-wrap"><svg class="icon" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg></span>Request, accept and track learning exchanges</div>
+        <div><span class="icon-wrap"><svg class="icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>Passwords protected with PBKDF2 hashing</div>
+      </div>
+    </div>
+    <p class="small" style="margin:0">A Core Java OOP mini-project.</p>
+  </aside>
+  <main class="auth-form-wrap">
+    <div class="auth-form">
+      <a href="/" class="link-btn small" style="display:inline-flex;align-items:center;gap:6px;margin-bottom:28px">&larr; Back to home</a>
+      <h1>Welcome back</h1>
+      <p class="muted">Log in to see your matches and requests.</p>
+      <div id="login-alert"></div>
+      <form id="login-form" novalidate style="margin-top:20px">
+        <div class="field"><label for="email">Email</label><input class="input" id="email" type="email" autocomplete="email" placeholder="you@college.edu" required><span class="field-error" data-for="email"></span></div>
+        <div class="field"><label for="password">Password</label><input class="input" id="password" type="password" autocomplete="current-password" placeholder="Your password" required><span class="field-error" data-for="password"></span></div>
+        <button class="btn btn-primary btn-block btn-lg" type="submit" id="login-btn" style="margin-top:22px">Log in</button>
+      </form>
+      <p class="center muted small" style="margin-top:18px">New to SkillBridge? <a href="/register">Create an account</a></p>
+      <div class="demo-box">
+        <b style="color:var(--navy)">Demo accounts for evaluation</b>
+        <p class="small muted" style="margin:4px 0 8px">Email <code>aarav@skillbridge.edu</code> · Password <code>Demo@123</code><br>Other demo users: meera, rohan, ananya, kabir, ishita, dev, sneha (all @skillbridge.edu, same password).</p>
+        <button class="btn btn-soft btn-sm" id="use-demo" type="button">Fill demo credentials</button>
+      </div>
+    </div>
+  </main>
+</div>
+<div class="toasts" id="toasts"></div>
+<script src="/js/site-config.js"></script>
+<script src="/js/icons.js"></script>
+<script src="/js/app.js"></script>
+<script src="/js/components.js"></script>
+<script src="/js/pages/auth.js"></script>
+</body>
+</html>

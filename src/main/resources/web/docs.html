@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <title>Documentation · SkillBridge</title>
+</head>
+<body>
+<header id="nav"></header>
+<main class="app-main">
+  <div class="container">
+    <div class="page-head reveal">
+      <div class="eyebrow">Project documentation</div>
+      <h1>SkillBridge technical documentation</h1>
+      <p id="doc-sub">Use this page as the base for the project report and presentation.</p>
+    </div>
+    <div class="doc-layout">
+      <nav class="toc" aria-label="Contents">
+        <a href="#intro">1. Introduction</a><a href="#problem">2. Problem statement</a><a href="#objectives">3. Objectives</a><a href="#scope">4. Scope</a>
+        <a href="#architecture">5. System architecture</a><a href="#modules">6. Module description</a><a href="#oop">7. Java OOP concepts</a>
+        <a href="#software">8. Software requirements</a><a href="#hardware">9. Hardware requirements</a><a href="#algorithms">10. Algorithms</a>
+        <a href="#api">11. API reference</a><a href="#testing">12. Testing</a><a href="#results">13. Results</a><a href="#limitations">14. Limitations</a>
+        <a href="#future">15. Future scope</a><a href="#conclusion">16. Conclusion</a><a href="#report">17. Report &amp; PPT outline</a>
+      </nav>
+      <article class="prose">
+        <section id="intro">
+          <h2>1. Introduction</h2>
+          <p>SkillBridge is a peer-to-peer skill exchange and collaborative learning platform for a college campus. Students list the skills they can teach and the skills they want to learn. A rule-based matching engine written in Java recommends classmates whose skills complement theirs, with special emphasis on <b>reciprocal matches</b>, where each student can teach the other something. Students then send learning requests, run exchanges, track progress and rate each other.</p>
+          <p>The application is a full-stack web app: a Core Java backend (built-in <code>HttpServer</code>, Jackson, file storage) serves a REST-style JSON API and a responsive HTML/CSS/JavaScript frontend from the same process on <code>http://localhost:8080</code>.</p>
+        </section>
+        <section id="problem">
+          <h2>2. Problem statement</h2>
+          <p>Campus knowledge is scattered. Students who want to learn a skill rarely know which classmate could teach it, and students willing to teach have no simple way to offer help. There is no structured, trustworthy, low-cost channel for students to discover each other's skills and exchange them fairly.</p>
+        </section>
+        <section id="objectives">
+          <h2>3. Objectives</h2>
+          <ol>
+            <li>Provide secure registration and login with hashed passwords and sessions.</li>
+            <li>Allow students to manage profiles and two skill lists with proficiency levels.</li>
+            <li>Implement reciprocal and partial skill matching in Java with explainable scores.</li>
+            <li>Support a validated learning-request lifecycle and learning-exchange tracking.</li>
+            <li>Collect ratings and feedback after completed exchanges.</li>
+            <li>Deliver asynchronous in-app notifications using a background thread.</li>
+            <li>Persist all data to files so it survives restarts.</li>
+            <li>Demonstrate the core OOP concepts of the Java syllabus in meaningful code.</li>
+          </ol>
+        </section>
+        <section id="scope">
+          <h2>4. Scope</h2>
+          <p><b>In scope:</b> accounts, profiles, skills, discovery with search/filters, matching, requests, exchanges, feedback, notifications, demo data, documentation and automated tests.</p>
+          <p><b>Out of scope:</b> chat, video calls, payments, real email/SMS, administrator moderation, multi-server deployment and mobile apps.</p>
+        </section>
+        <section id="architecture">
+          <h2>5. System architecture</h2>
+          <p>A layered architecture inside one Java process. Each layer only talks to the layer below it.</p>
+          <div class="arch">
+            <div class="arch-layer l1"><h4>Presentation: HTML / CSS / JavaScript (browser)</h4><div class="chips"><span class="chip">index</span><span class="chip">login / register</span><span class="chip">dashboard</span><span class="chip">discover</span><span class="chip">matches</span><span class="chip">requests</span><span class="chip">profile</span><span class="chip">about / docs</span><span class="chip">app.js fetch() client</span></div></div>
+            <div class="arch-arrow">HTTP + JSON (Fetch API, HttpOnly session cookie)</div>
+            <div class="arch-layer l2"><h4>Web layer: <code>config.WebServer</code> + <code>controller.*</code></h4><div class="chips"><span class="chip">BaseController (abstract)</span><span class="chip">AuthController</span><span class="chip">StudentController</span><span class="chip">SkillController</span><span class="chip">MatchController</span><span class="chip">RequestController</span><span class="chip">ExchangeController</span><span class="chip">FeedbackController</span><span class="chip">NotificationController</span><span class="chip">Dashboard / Stats</span><span class="chip">StaticFileHandler</span></div></div>
+            <div class="arch-arrow">method calls</div>
+            <div class="arch-layer l3"><h4>Business layer: <code>service.*</code>, <code>matching.*</code>, <code>notification.*</code></h4><div class="chips"><span class="chip">UserManager</span><span class="chip">SessionManager</span><span class="chip">RequestManager</span><span class="chip">ExchangeManager</span><span class="chip">FeedbackService</span><span class="chip">SearchService</span><span class="chip">MatchEngine</span><span class="chip">NotificationService (worker thread)</span></div></div>
+            <div class="arch-arrow">Repository&lt;T&gt; interface</div>
+            <div class="arch-layer l4"><h4>Data layer: <code>repository.*</code></h4><div class="chips"><span class="chip">Repository&lt;T&gt;</span><span class="chip">JsonFileRepository&lt;T&gt;</span><span class="chip">FileStorageManager (atomic writes)</span></div></div>
+            <div class="arch-arrow">JSON files</div>
+            <div class="arch-layer l5"><h4>Storage: <code>data/</code> folder</h4><div class="chips"><span class="chip">students.json</span><span class="chip">requests.json</span><span class="chip">exchanges.json</span><span class="chip">feedback.json</span><span class="chip">notifications.json</span></div></div>
+          </div>
+          <h3>Package structure</h3>
+<pre class="code"><code>com.skillbridge
+├── Main                  entry point, starts server, shutdown hook
+├── config                AppConfig, AppContext (wiring), WebServer, DemoDataInitializer
+├── model                 BaseEntity, User, Student, Skill, LearningRequest, LearningExchange, Feedback, Notification
+├── interfaces            Searchable, Notifiable, Rateable
+├── enums                 SkillCategory, ProficiencyLevel, SkillType, RequestStatus, ExchangeStatus, NotificationType, MatchCategory
+├── exceptions            SkillBridgeException + 11 specific exceptions, StorageException
+├── repository            Repository&lt;T&gt;, JsonFileRepository&lt;T&gt;, FileStorageManager
+├── service               UserManager, SessionManager, RequestManager, ExchangeManager, FeedbackService, SearchService
+├── matching              MatchEngine, MatchResult
+├── notification          NotificationService
+├── controller            BaseController, ApiRequest, ApiResponse, Views, 11 controllers, StaticFileHandler
+└── util                  PasswordHasher, Validator, EnumParser, JsonUtil</code></pre>
+        </section>
+        <section id="modules">
+          <h2>6. Module description</h2>
+          <div class="table-wrap"><table class="table">
+            <tr><th>Module</th><th>Responsibility</th><th>Main classes</th></tr>
+            <tr><td>Authentication</td><td>Register, login, logout, sessions, PBKDF2 hashing, duplicate email prevention</td><td>UserManager, SessionManager, PasswordHasher, AuthController</td></tr>
+            <tr><td>Profile management</td><td>Edit name, department, year, bio; add/remove skills with levels; duplicate prevention per list</td><td>Student, Skill, UserManager, StudentController, SkillController</td></tr>
+            <tr><td>Skill discovery</td><td>Search by text, filter by category and minimum proficiency; skill catalogue with counts</td><td>SearchService, UserManager.searchStudents/getSkillCatalog</td></tr>
+            <tr><td>Matching engine</td><td>Directional coverage, score, category, explanation, sorting</td><td>MatchEngine, MatchResult, MatchController</td></tr>
+            <tr><td>Request management</td><td>Send, accept, reject, cancel; transition validation; duplicate detection</td><td>LearningRequest, RequestStatus, RequestManager</td></tr>
+            <tr><td>Exchange management</td><td>Create on accept, record sessions, complete, history</td><td>LearningExchange, ExchangeManager</td></tr>
+            <tr><td>Ratings &amp; feedback</td><td>1-5 rating + comment after completion, one per reviewer per exchange, average on profile</td><td>Feedback, FeedbackService, Rateable</td></tr>
+            <tr><td>Notifications</td><td>Asynchronous creation on a worker thread; list, unread count, mark read</td><td>NotificationService, Notification, Notifiable</td></tr>
+            <tr><td>Persistence</td><td>JSON file per entity type, atomic writes, auto-creation, corrupt-file errors, ids unique across restarts</td><td>FileStorageManager, JsonFileRepository</td></tr>
+            <tr><td>Dashboard &amp; stats</td><td>Personal counts, recommendations, activity timeline; public platform statistics</td><td>DashboardController, StatsController</td></tr>
+          </table></div>
+        </section>
+        <section id="oop">
+          <h2>7. Java OOP concepts used</h2>
+          <p>A detailed concept-by-concept mapping to classes and methods is on the <a href="/about#oop">About page</a>. In summary:</p>
+          <ul>
+            <li><b>Encapsulation:</b> private fields, validated setters, read-only collection views (<code>Student.getSkills()</code>), status changes only through <code>LearningRequest.transitionTo()</code>.</li>
+            <li><b>Inheritance:</b> <code>BaseEntity → User → Student</code>, exception hierarchy, controller hierarchy.</li>
+            <li><b>Abstraction:</b> abstract <code>User</code>, <code>BaseEntity</code>, <code>SkillBridgeException</code>, <code>BaseController</code>; <code>Repository&lt;T&gt;</code> interface.</li>
+            <li><b>Polymorphism:</b> overridden <code>getRole()</code>, <code>getSummary()</code>, <code>route()</code>, <code>getStatusCode()</code>; parent references to child objects.</li>
+            <li><b>Overloading &amp; constructors:</b> <code>findMatches()</code>, <code>requireText()</code>, <code>sendRequest()</code>; chained constructors with <code>this(...)</code> and <code>super(...)</code>.</li>
+            <li><b>Interfaces, collections, generics, enums, exceptions, multithreading</b> as listed on the About page.</li>
+          </ul>
+        </section>
+        <section id="software">
+          <h2>8. Software requirements</h2>
+          <ul>
+            <li>JDK 17 or later (tested here with OpenJDK 21, compiled with <code>--release 17</code>)</li>
+            <li>Apache Maven 3.8+ (internet access on first build to download Jackson and JUnit)</li>
+            <li>Any modern browser: Chrome, Edge, Firefox or Safari</li>
+            <li>IDE (optional): IntelliJ IDEA, VS Code with Java extensions, or Antigravity</li>
+            <li>Operating system: Windows, macOS or Linux</li>
+          </ul>
+        </section>
+        <section id="hardware">
+          <h2>9. Hardware requirements</h2>
+          <ul><li>Processor: any dual-core x64 / ARM64 CPU</li><li>RAM: 4 GB minimum (the server itself uses well under 512 MB)</li><li>Disk: about 50 MB for the project, Maven dependencies and data files</li><li>Display: 360 px wide or larger (responsive layout)</li></ul>
+        </section>
+        <section id="algorithms">
+          <h2>10. Algorithms</h2>
+          <h3>10.1 Reciprocal skill matching (<code>MatchEngine.calculate</code>)</h3>
+<pre class="code"><code>input: student A (current user), student B
+normalise every skill name: trim, collapse spaces, lower-case
+needsA  = set of A's LEARN skill names      offersB = set of B's TEACH skill names
+needsB  = set of B's LEARN skill names      offersA = set of A's TEACH skill names
+
+teachA  = needsA ∩ offersB        // what B can teach A
+teachB  = needsB ∩ offersA        // what A can teach B
+covA    = |needsA| == 0 ? 0 : |teachA| / |needsA|
+covB    = |needsB| == 0 ? 0 : |teachB| / |needsB|
+score   = round((covA + covB) / 2 × 100)
+
+if covA > 0 and covB > 0 → RECIPROCAL
+else if covA > 0 or covB > 0 → PARTIAL
+else → NONE (never recommended)
+build a plain-English explanation from teachA, teachB and the counts</code></pre>
+          <p><b>Ranking</b> (<code>MatchResult.compareTo</code>): higher score first, then reciprocal before partial, then name A-Z. Complexity: O(n · k) for n students with k skills each, using <code>HashSet</code> look-ups.</p>
+          <p><b>Worked example (demo data):</b> Aarav wants {UI/UX Design, Public Speaking} and teaches {Java, Python}. Meera teaches {UI/UX Design, Figma} and wants {Java}. covAarav = 1/2 = 0.5, covMeera = 1/1 = 1.0, score = (0.5 + 1.0) / 2 × 100 = <b>75 (Reciprocal)</b>.</p>
+          <h3>10.2 Request state machine (<code>RequestStatus</code>)</h3>
+<pre class="code"><code>PENDING  ──accept (receiver)──▶ ACCEPTED ──complete exchange──▶ COMPLETED
+   │──reject (receiver)──▶ REJECTED
+   └──cancel (sender)───▶ CANCELLED
+Any other change throws InvalidRequestStatusException (HTTP 409).</code></pre>
+          <h3>10.3 Duplicate request detection (<code>RequestManager.checkForDuplicate</code>)</h3>
+          <p>Among active requests (PENDING or ACCEPTED), reject a new request if it has the same sender, receiver and requested skill, or if it is the mirror image of a proposal the other student already sent (their requested skill = my offered skill and vice versa).</p>
+          <h3>10.4 Password hashing (<code>PasswordHasher</code>)</h3>
+          <p>A random 16-byte salt from <code>SecureRandom</code>; PBKDF2WithHmacSHA256 with 65,536 iterations and a 256-bit key; stored as Base64 salt + hash; verified with a constant-time comparison.</p>
+          <h3>10.5 Asynchronous notifications (<code>NotificationService</code>)</h3>
+          <p>Services call <code>notify()</code>, which submits a task to a single-thread <code>ExecutorService</code> and returns immediately. The "notification-worker" thread creates and saves the <code>Notification</code>. One thread keeps notifications in order; <code>flush()</code> waits on a <code>Future</code>; <code>shutdown()</code> drains the queue with <code>awaitTermination</code>.</p>
+        </section>
+        <section id="api">
+          <h2>11. API reference</h2>
+          <p>All endpoints return JSON. Errors look like <code>{"error": "message", "status": 409}</code>. 🔒 = requires login (session cookie).</p>
+          <div class="table-wrap"><table class="table" id="api-table"></table></div>
+        </section>
+        <section id="testing">
+          <h2>12. Testing</h2>
+          <h3>12.1 Automated tests (JUnit 4, <code>src/test/java</code>)</h3>
+          <p>37 tests in 7 classes, all passing in the final run. <code>ApiIntegrationTest</code> starts the real HTTP server on a free port with demo data and calls it over HTTP using <code>java.net.http.HttpClient</code>.</p>
+          <div class="table-wrap"><table class="table">
+            <tr><th>Test class</th><th>Tests</th><th>What is verified</th></tr>
+            <tr><td>MatchEngineTest</td><td>7</td><td>Reciprocal 100% and 75% scores, partial match, no-match exclusion, no divide-by-zero, case/space-insensitive names, sorting, limit and category overloads</td></tr>
+            <tr><td>UserManagerTest</td><td>7</td><td>Registration, password stored only as hash, duplicate email (case-insensitive), weak password / bad email / bad year, login success/failure, atomic profile update, skill add/remove/duplicate, read-only skill list</td></tr>
+            <tr><td>RequestWorkflowTest</td><td>8</td><td>Pending request + notification, self/invalid requests, duplicate and mirror duplicates, re-request after rejection, only receiver accepts, exchange creation, invalid transitions, only sender cancels, transition table</td></tr>
+            <tr><td>ExchangeFeedbackTest</td><td>3</td><td>Session limit, completion completes the request, outsiders blocked, feedback only after completion, rating 1-5, duplicate feedback, average rating</td></tr>
+            <tr><td>PersistenceTest</td><td>4</td><td>Files auto-created, data and ids survive restart, writing one entity type leaves other files untouched, corrupt file gives a meaningful StorageException</td></tr>
+            <tr><td>NotificationServiceTest</td><td>2</td><td>Notifications saved on the "notification-worker" thread, newest first, only the owner can mark read</td></tr>
+            <tr><td>ApiIntegrationTest</td><td>6</td><td>Static pages and stats, login/logout/me with HttpOnly cookie, no password hash in responses, registration validation and 409 duplicate, matches sorted by score, full request → exchange → feedback lifecycle with 403/409/400 cases, profile/skill ownership and search filters</td></tr>
+          </table></div>
+          <h3>12.2 Browser tests (Chrome, automated with Playwright)</h3>
+          <p>An end-to-end script drove the real UI against a running server: landing page live data, guest search and filters, invalid and valid login, dashboard data, notifications (open, mark all read), match tabs and algorithm modal, sending a request and seeing the duplicate error, accepting a request, recording a session, completing an exchange, star-rating feedback (including the "no stars" validation), cancelling a sent request, editing the profile, adding/removing/duplicate skills, profile modal, About/Docs, logout and redirect, registration validation and duplicate email, and a new user's empty states. Every internal link on every page was requested and returned 200. Pages were rendered at 390 px (mobile), 820 px (tablet) and 1366 px (desktop) and checked for horizontal overflow. No JavaScript errors or failed requests were recorded. The only console messages were the browser's automatic logs of the deliberate 401 (wrong password) and 409 (duplicate request / duplicate email) test cases; Google Fonts requests were excluded because the test machine had no internet access.</p>
+          <h3>12.3 Manual checks</h3>
+          <p>Server start-up with demo seeding, restart with the same data folder (no duplicate seeding), and API smoke tests with <code>curl</code>.</p>
+        </section>
+        <section id="results">
+          <h2>13. Results</h2>
+          <ul>
+            <li>With the demo data, the engine finds 3 reciprocal pairs (Aarav–Meera 75%, Rohan–Ananya 50%, Kabir–Dev 50%) and several partial matches; Sneha's profile correctly has no matches.</li>
+            <li>All request transitions, duplicate checks and ownership rules are enforced by the backend and reported in the UI with clear messages.</li>
+            <li>Data, including ids, survives restarts; restarting does not duplicate demo data.</li>
+            <li>The interface works on mobile, tablet and desktop widths.</li>
+          </ul>
+        </section>
+        <section id="limitations">
+          <h2>14. Limitations</h2>
+          <ul><li>In-memory sessions (users are logged out when the server restarts).</li><li>Exact-name skill matching after normalisation; no synonyms.</li><li>JSON file storage is meant for a single server and campus-scale data.</li><li>No chat, video, email/SMS or admin moderation.</li></ul>
+        </section>
+        <section id="future">
+          <h2>15. Future scope</h2>
+          <ul><li>Database storage with JDBC and persistent sessions.</li><li>Skill synonyms and proficiency-weighted scores.</li><li>Scheduling, reminders and calendar export.</li><li>Administrator role with moderation and analytics.</li><li>Email notifications and messaging.</li></ul>
+        </section>
+        <section id="conclusion">
+          <h2>16. Conclusion</h2>
+          <p>SkillBridge shows that a polished, practical web product can be built on Core Java alone. The reciprocal matching engine turns two simple lists per student into explainable recommendations, and the request, exchange and feedback workflows give students a complete path from discovery to a finished exchange. Throughout, the code applies object-oriented principles in places where they solve real problems, which makes it easy to explain, test and extend.</p>
+        </section>
+        <section id="report">
+          <h2>17. Report &amp; presentation outline</h2>
+          <h3>Suggested report chapters</h3>
+          <ol>
+            <li>Title page, certificate, acknowledgement, abstract (150-200 words)</li>
+            <li>Introduction: background, problem statement, objectives, scope</li>
+            <li>Literature / existing systems: tutoring sites, skill-swap platforms, gaps addressed</li>
+            <li>System requirements: software and hardware (sections 8-9)</li>
+            <li>System design: architecture diagram, package/class diagram, use-case diagram, request state diagram (section 5, 10.2)</li>
+            <li>Implementation: modules (section 6), OOP concept mapping with code snippets (About page)</li>
+            <li>Algorithms: matching pseudo-code and worked example (section 10)</li>
+            <li>Testing: test table and browser checks (section 12) with screenshots</li>
+            <li>Results and screenshots: landing, dashboard, matches, requests, profile</li>
+            <li>Limitations, future scope, conclusion, references</li>
+          </ol>
+          <h3>Suggested slides (10-12)</h3>
+          <ol>
+            <li>Title, team and guide</li><li>Problem statement</li><li>Proposed solution and key idea (reciprocal matching)</li><li>Architecture</li><li>Matching algorithm with the 75% worked example</li>
+            <li>Request lifecycle</li><li>OOP concepts map (one slide, table)</li><li>Live demo flow: log in as Aarav → matches → send request to Meera → log in as Meera → accept → record session → complete → feedback</li>
+            <li>Testing summary</li><li>Limitations and future scope</li><li>Conclusion and Q&amp;A</li>
+          </ol>
+        </section>
+      </article>
+    </div>
+  </div>
+
+</main>
+<footer id="footer"></footer>
+<div class="toasts" id="toasts"></div>
+<script src="/js/site-config.js"></script>
+<script src="/js/icons.js"></script>
+<script src="/js/app.js"></script>
+<script src="/js/components.js"></script>
+<script src="/js/pages/docs.js"></script>
+</body>
+</html>
